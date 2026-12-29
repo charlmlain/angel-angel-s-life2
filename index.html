@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>angel-angel's life</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-tap-highlight-color:transparent;font-family:'Segoe UI','Tahoma','Trebuchet MS',sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#062542}
+#crt{width:100%;height:100%;position:relative;overflow:hidden;animation:crtOn .95s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes crtOn{0%{transform:scaleY(.004) scaleX(.15);filter:brightness(9)}55%{transform:scaleY(.018) scaleX(1);filter:brightness(3)}100%{transform:scaleY(1) scaleX(1);filter:brightness(1)}}
+.screen{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .75s ease,filter 1.2s ease}
+.hidden{opacity:0!important;pointer-events:none!important;z-index:-1!important}
+.aero-win{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(220,245,255,.8) 48%,rgba(182,230,255,.86) 52%,rgba(235,252,255,.94) 100%);border:1.5px solid rgba(255,255,255,.98);box-shadow:0 12px 30px rgba(0,55,110,.36),inset 0 1px 1px #fff,inset 0 0 0 1px rgba(65,160,225,.45);backdrop-filter:blur(9px);border-radius:14px;overflow:hidden;transition:all .6s ease}
+.win-bar{background:linear-gradient(180deg,#64c4ff 0%,#1f88e5 49%,#0e6cc4 51%,#3ca7ff 100%);color:#fff;font-size:12px;font-weight:700;padding:5px 11px;text-shadow:0 1px 2px rgba(0,30,70,.75);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #0b5399}
+.aero-btn{background:linear-gradient(180deg,#ffffff 0%,#dcf3ff 47%,#8cd4fc 51%,#cceeff 100%);border:1px solid #2b7cb3;border-radius:9px;padding:6px 12px;font-size:12px;font-weight:700;color:#052b4d;cursor:pointer;box-shadow:0 2px 6px rgba(0,65,120,.25),inset 0 1px 0 #fff;transition:transform .14s ease,filter .14s ease}
+.aero-btn:hover{filter:brightness(1.05)}
+.aero-btn:active{transform:scale(.94);filter:brightness(.92)}
+#auth-screen{display:flex;align-items:center;justify-content:center;padding:12px;z-index:10}
+.auth-box{width:min(490px,95vw)}
+.auth-inner{padding:14px 16px;display:flex;gap:14px;align-items:center}
+.yappi-wrap{width:98px;flex-shrink:0;text-align:center}
+.yappi-wrap img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,85,155,.35));animation:floatY 2.7s ease-in-out infinite}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#yappi-msg{font-size:12.5px;line-height:1.38;margin-bottom:9px;color:#082947}
+#name-input{width:100%;padding:7px 10px;border-radius:8px;border:1.5px solid #3c98d4;background:rgba(255,255,255,.96);font-size:13.5px;color:#062542;outline:none;margin-bottom:8px;box-shadow:inset 0 2px 4px rgba(0,55,105,.14)}
+#game-screen{z-index:5}
+#top-bar{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;z-index:8}
+.sys-pill{padding:5px 12px;font-size:11.5px;font-weight:800;border-radius:20px;color:#06355e;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(190,235,255,.85));border:1.5px solid #fff;box-shadow:0 4px 12px rgba(0,60,115,.28)}
+.dock{display:flex;gap:8px}
+.icon-btn{width:46px;height:46px;border-radius:12px;padding:5px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(195,236,255,.8) 50%,rgba(155,218,252,.88) 100%);border:1.5px solid #fff;box-shadow:0 5px 14px rgba(0,60,115,.3);transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .4s ease}
+.icon-btn:active{transform:scale(.88)}
+.icon-btn img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,50,100,.35))}
+#char-zone{position:absolute;left:1%;bottom:0;width:39%;height:88%;display:flex;align-items:flex-end;justify-content:center;z-index:6;cursor:pointer;transition:all .8s cubic-bezier(.22,1,.36,1)}
+#char-img{max-height:100%;max-width:100%;object-fit:contain;transform-origin:bottom center;animation:breathe 3.8s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(0,40,80,.28))}
+@keyframes breathe{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+.zoom-close{transform:scale(1.36) translate(6%,6%)!important;z-index:15!important}
+.center-focus{left:50%!important;transform:translateX(-50%) scale(1.18)!important;z-index:26!important}
+.hop{animation:hopAnim .45s ease!important}
+@keyframes hopAnim{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-15px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+#bottom-ui{position:absolute;left:38%;right:10px;bottom:10px;height:43%;display:flex;gap:8px;z-index:9;transition:all .4s ease}
+#dlg-box{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.dlg-inner{padding:9px 12px;flex:1;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#dlg-text{font-size:13px;line-height:1.38;color:#05203a;overflow-y:auto;flex:1}
+#dlg-choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.choice-btn{font-size:11.5px;padding:6px 10px}
+#stats-box{width:38%;display:flex;flex-direction:column}
+.stats-inner{padding:8px 10px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}
+#bottom-ui.chat-expanded #stats-box{width:0;opacity:0;margin-left:-8px;pointer-events:none;overflow:hidden}
+.stat-row{font-size:11px;font-weight:800;color:#06345c}
+.bar-bg{height:10px;background:rgba(255,255,255,.8);border-radius:8px;border:1px solid #489ed6;overflow:hidden;margin-top:2px;box-shadow:inset 0 1px 2px rgba(0,45,85,.2)}
+.bar-fill{height:100%;border-radius:7px;transition:width .45s ease}
+@media (orientation:portrait){
+  #char-zone{left:10%;width:80%;height:55%;bottom:39%}
+  #bottom-ui{left:10px;right:10px;bottom:10px;height:38%;flex-direction:column}
+  #stats-box{width:100%}
+  .stats-inner{flex-direction:row;padding:6px 9px;gap:8px}
+  .stat-row{flex:1;font-size:10px}
+  #bottom-ui.chat-expanded #stats-box{height:0;margin-bottom:-8px}
+}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95),rgba(170,235,255,.38) 60%,rgba(255,255,255,.78));border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 0 8px #fff;cursor:pointer;z-index:7;animation:rise linear forwards}
+.azure-bubble{background:radial-gradient(circle at 30% 30%,#ffffff 0%,#00f2ff 40%,#0084ff 82%,#b8ffff 100%)!important;border:2px solid #fff!important;box-shadow:0 0 18px #00e5ff,0 0 32px rgba(0,180,255,.85),inset 0 0 10px #fff!important;z-index:11!important}
+@keyframes rise{0%{transform:translateY(0) scale(.85);opacity:0}15%{opacity:.96}100%{transform:translateY(-105vh) scale(1.15);opacity:0}}
+.modal{position:absolute;inset:0;background:rgba(0,22,48,.5);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:30}
+.modal-card{width:min(365px,92vw)}
+.creepy-text{color:#b0001d!important;font-size:13.5px!important;font-weight:800!important}
+body.phase2 #game-screen{filter:contrast(1.22) saturate(.32) brightness(.52) hue-rotate(-25deg)}
+body.phase2 .aero-win{background:linear-gradient(180deg,rgba(32,12,18,.94),rgba(15,5,9,.96));border-color:#7a1c2e;box-shadow:0 12px 30px rgba(0,0,0,.85)}
+body.phase2 .win-bar{background:linear-gradient(180deg,#6e1423,#380710);border-bottom-color:#9e1b32}
+body.phase2 #dlg-text{color:#f2c9d0}
+body.phase2 .stat-row{color:#ff8fa3}
+body.phase2 .aero-btn{background:linear-gradient(180deg,#4a121d,#24060c);color:#ffd6de;border-color:#a82039}
+body.phase2 .icon-btn{background:linear-gradient(180deg,#3d1019,#1a0408);border-color:#8a192d}
+body.phase2 .sys-pill{background:#26080e;color:#ff758f;border-color:#8a192d}
+body.broken-50 #game-screen{animation:pulseDark 4.2s infinite ease-in-out}
+@keyframes pulseDark{0%,100%{filter:contrast(1.35) saturate(.2) brightness(.38)}50%{filter:contrast(1.6) saturate(.45) brightness(.72) hue-rotate(15deg)}}
+.shake{animation:shakeAnim .28s infinite}
+@keyframes shakeAnim{0%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-3px)}100%{transform:translate(2px,2px)}}
+#bsod-screen{background:#0037da;color:#fff;padding:8% 10%;z-index:50;display:flex;flex-direction:column;justify-content:center;font-family:'Segoe UI',sans-serif}
+#dark-veil{position:absolute;inset:0;background:rgba(0,0,0,.88);z-index:24;transition:opacity .9s ease}
+#blackout-50{background:#000;z-index:60;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:8% 20px;cursor:pointer}
+#b50-top{color:#ff1e38;font-size:clamp(22px,5vw,34px);font-weight:900;text-shadow:0 0 18px rgba(255,0,30,.75);text-align:center}
+#b50-bot{color:#b80018;font-size:clamp(16px,3.8vw,24px);font-weight:700;opacity:0;transition:opacity 1.8s ease;text-align:center}
+#delete-screen{background:radial-gradient(circle,#1c0409 0%,#000 100%);z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px}
+#del-img{height:62vh;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,40,70,.35));transition:opacity 2.2s ease,filter 2.2s ease}
+#gameover-screen{background:radial-gradient(circle,#140508 0%,#000 100%);color:#e0b8c0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:70}
+body.phase2 #game-screen{filter:contrast(1.18) saturate(.38) brightness(.68) hue-rotate(-22deg)!important}
+body.phase2 .creepy-text{color:#ff6b81!important;text-shadow:0 0 10px rgba(255,30,60,.55)}
+body.phase2 #p1-bars{display:none!important}
+body.phase2 #p2-bars{display:flex!important}
+body.phase2 #char-img{animation:twitchP2 3.4s infinite ease-in-out!important}
+@keyframes twitchP2{0%,86%,92%,100%{transform:translate(0,0) rotate(0deg)}88%{transform:translate(-3px,1px) rotate(-.8deg)}90%{transform:translate(3px,-1px) rotate(.7deg)}95%{transform:translate(-2px,0) rotate(-.4deg)}}
+#bottom-ui{z-index:20!important}
+.zoom-close{transform:scale(1.22) translate(2%,2%)!important;z-index:12!important}
+#bsod-screen:not(.hidden){opacity:1!important;display:flex!important;z-index:999!important}
+#bubbles-layer{z-index:25!important;pointer-events:auto!important}
+.bubble{z-index:26!important;pointer-events:auto!important;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.95) 0%,rgba(80,220,255,.85) 35%,rgba(0,145,255,.92) 80%,rgba(140,240,255,.98) 100%)!important;border:2px solid #ffffff!important;box-shadow:0 0 18px rgba(0,195,255,.9),inset 0 2px 8px #ffffff!important}
+body.phase2 #bubbles-layer,body.phase2 .bubble{display:none!important}
+body.phase2 #game-screen{filter:contrast(1.16) saturate(.4) brightness(.7) hue-rotate(-22deg)!important}
+body.phase2 .creepy-text{color:#ff6b81!important;text-shadow:0 0 10px rgba(255,30,60,.55)}
+#char-img{transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .45s ease!important}
+body.phase2 #char-img{animation:twitchP2 4.4s infinite ease-in-out!important;max-height:100%!important;max-width:96%!important;object-fit:contain!important}
+body.phase2 #char-img.closeup-p2{transform:scale(1.38) translateY(4%)!important;animation:none!important}
+body.phase2 #char-img.lunge-50{transform:scale(1.55) translateY(6%)!important;animation:none!important}
+@keyframes twitchP2{0%,86%,92%,100%{transform:translate(0,0) rotate(0deg)}88%{transform:translate(-2px,1px) rotate(-.5deg)}90%{transform:translate(2px,-1px) rotate(.5deg)}95%{transform:translate(-1px,0) rotate(-.25deg)}}
+@media (orientation:portrait){#char-zone{bottom:34%!important;height:54%!important;overflow:visible!important;z-index:10!important}}
+#bottom-ui{z-index:30!important}
+.zoom-close{transform:scale(1.12)!important;z-index:12!important}
+body.no-stat #btn-stat{opacity:0!important}
+body.no-stat.reset-ready #btn-stat{opacity:1!important}
+.sprite-ghost{position:absolute;object-fit:contain;pointer-events:none}
+#char-zone.big-shot{left:10px!important;right:auto!important;width:36%!important;top:60px!important;bottom:10px!important;height:auto!important;transform:none!important}
+#char-zone.big-shot #char-img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-position:bottom center;transform:none!important;animation:none!important}
+@media (orientation:portrait){#char-zone.big-shot{width:calc(100% - 20px)!important;bottom:calc(38% + 14px)!important}}
+</style>
+</head>
+
+<body>
+<div id="crt">
+  <div id="auth-screen" class="screen">
+    <div class="auth-box aero-win">
+      <div class="win-bar"><span id="auth-title">angel-angel's life // Симулятор заботы v2.0</span><span>_ □ ✕</span></div>
+      <div class="auth-inner">
+        <div class="yappi-wrap">
+          <img id="yappi-img" alt="Яппи">
+          <div style="font-size:11px;font-weight:800;color:#0a5ca0;margin-top:4px" id="yappi-label">Помощник Яппи</div>
+        </div>
+        <div style="flex:1">
+          <div id="yappi-msg">Пр-пр! Добро пожаловать в «angel-angel's life» — уютный симулятор заботы в стиле Тамагочи! Корми, развлекай и общайся с Линк-Ли, чтобы подружиться с ней и наполнить шкалу доверия до конца. Введи своё имя для входа (далее ты будешь играть за Кая):</div>
+          <input id="name-input" type="text" maxlength="12" placeholder="Ваше имя или ник...">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:10px;color:#276191">*Только буквы, от 2 до 12 символов</span>
+            <button class="aero-btn" onclick="submitAuth()">Запустить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="game-screen" class="screen hidden">
+    <div id="top-bar">
+      <div class="sys-pill" id="sys-clock">12:00</div>
+      <div class="dock">
+        <div class="icon-btn" id="btn-feed" title="Покормить" onclick="actFeed()"><img id="ico-feed" alt="Действие 1"></div>
+        <div class="icon-btn" id="btn-chat" title="Пообщаться" onclick="actChat()"><img id="ico-chat" alt="Действие 2"></div>
+        <div class="icon-btn" id="btn-play" title="Поиграть" onclick="openTetris()"><img id="ico-play" alt="Действие 3"></div>
+        <div class="icon-btn" id="btn-stat" title="Проверить статус" onclick="openStats()"><img id="ico-stat" alt="Статус"></div>
+      </div>
+    </div>
+
+    <div id="char-zone" onclick="actPet()">
+      <img id="char-img" alt="Линк-Ли">
+    </div>
+
+    <div id="bottom-ui">
+      <div id="dlg-box" class="aero-win">
+        <div class="win-bar"><span id="dlg-title">Линк-Ли — Окно общения</span><span>●</span></div>
+        <div class="dlg-inner">
+          <div id="dlg-text">Ой, приветик, Кай! Наконец-то ты зашёл... Я так скучала в этом аквариуме!</div>
+          <div id="dlg-choices"></div>
+        </div>
+      </div>
+      <div id="stats-box" class="aero-win">
+        <div class="win-bar"><span id="stat-box-title">Состояние</span><span>%</span></div>
+        <div class="stats-inner" id="p1-bars">
+          <div class="stat-row">Сытость <span id="v-food">70%</span><div class="bar-bg"><div class="bar-fill" id="b-food" style="width:70%;background:linear-gradient(90deg,#6be043,#a8ff60)"></div></div></div>
+          <div class="stat-row">Настроение <span id="v-mood">75%</span><div class="bar-bg"><div class="bar-fill" id="b-mood" style="width:75%;background:linear-gradient(90deg,#36b5ff,#8ce0ff)"></div></div></div>
+          <div class="stat-row">Доверие <span id="v-trust">25%</span><div class="bar-bg"><div class="bar-fill" id="b-trust" style="width:25%;background:linear-gradient(90deg,#ff5ca8,#ffb3d9)"></div></div></div>
+        </div>
+        <div class="stats-inner hidden" id="p2-bars">
+          <div style="text-align:center;color:#ff4d6d;font-family:monospace;font-size:12px;letter-spacing:1px">СБОЙ МЕТРИКИ // ЧУВСТВА НЕ ИЗМЕРЯЮТСЯ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="stat-modal" class="modal hidden">
+    <div class="modal-card aero-win">
+      <div class="win-bar"><span>Проверить статус // Система</span><button class="aero-btn" style="padding:2px 8px;font-size:11px" onclick="closeStats()">✕</button></div>
+      <div style="padding:12px 14px">
+        <div style="font-size:12.5px;line-height:1.6" id="stat-info">
+          <div>Оболочка: <b>Кай</b></div>
+          <div>Объект: <b>Линк-Ли (angel.sys)</b></div>
+          <div>Уровень доверия: <b id="st-trust">25%</b></div>
+          <div>Смертей в памяти: <b id="st-deaths">0</b></div>
+        </div>
+        <div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(60,140,190,.4);display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:10.5px" id="reset-hint">Недоступно: сессия активна</span>
+          <button id="reset-btn" disabled style="padding:5px 11px;border-radius:8px;border:1px solid #999;background:#ccc;color:#666;font-weight:700;font-size:11.5px">RESET</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tetris-modal" class="modal hidden">
+    <div class="modal-card aero-win" style="text-align:center">
+      <div class="win-bar"><span id="t-title">Мини-игра // Собери 2 линии!</span><button class="aero-btn" style="padding:2px 8px;font-size:11px" onclick="closeTetris(false)">✕</button></div>
+      <div style="padding:10px;display:flex;gap:10px;justify-content:center;align-items:center">
+        <canvas id="t-canvas" width="150" height="210" style="background:#08203d;border:2px solid #64c4ff;border-radius:8px"></canvas>
+        <div>
+          <div style="font-size:12.5px;font-weight:800;margin-bottom:8px" id="t-counter">Линий: <span id="t-left">0</span> / 2</div>
+          <div style="display:grid;grid-template-columns:repeat(3,40px);gap:6px">
+            <button class="aero-btn" style="padding:6px 0" onclick="tMove(-1)">◀</button>
+            <button class="aero-btn" style="padding:6px 0" onclick="tRotate()">↻</button>
+            <button class="aero-btn" style="padding:6px 0" onclick="tMove(1)">▶</button>
+            <div></div>
+            <button class="aero-btn" style="padding:6px 0" onclick="tDrop()">▼</button>
+            <button class="aero-btn" style="padding:6px 0" onclick="tHardDrop()">⤓</button>
+          </div>
+          <div style="font-size:10px;margin-top:8px;opacity:.8">▼ — шаг вниз<br>⤓ — уронить сразу</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameover-screen" class="screen hidden">
+    <div style="font-size:17px;font-weight:800;color:#ff4d6d;margin-bottom:10px">СВЯЗЬ РАЗОРВАНА (ДОВЕРИЕ: 0%)</div>
+    <div style="font-size:13.5px;max-width:360px;line-height:1.5;margin-bottom:16px">«Ну и ладно. Не хочу сегодня разговаривать». Линк-Ли отвернулась и закрыла окошко со своей стороны.</div>
+    <button class="aero-btn" onclick="location.reload()">Попробовать снова</button>
+  </div>
+</div>
+
+<script>
+const A = {
+  // --- СПРАЙТЫ И ФОНЫ ПЕРВОЙ ФАЗЫ (11 ШТУК) ---
+  ba: "https://i.ibb.co/sdtrpZ4j/bc0354773e9e52833c122bd68e73736a.jpg",
+  bg: "https://i.ibb.co/nKnYDFb/340acd1531d532feea49f628ceff9817.jpg",
+  ic: "https://i.ibb.co/Xfb26WDq/48-20261227192407.png",
+  if: "https://i.ibb.co/KjDFspb4/48-20261227192628.png",
+  is: "https://i.ibb.co/6JWhbS6R/49-20261227193746.png",
+  ip: "https://i.ibb.co/YB4ph5yH/58-20261228013520.png",
+  cn: "https://i.ibb.co/vC5C9zsC/57-20261228001004.png",
+  cl: "https://i.ibb.co/XfvxLhKc/57-20261228005811.png",
+  ca: "https://i.ibb.co/r2qW2bD4/57-20261228010732.png",
+  ce: "https://i.ibb.co/wqVF9CD/57-20261228011348.png",
+  y:  "https://i.ibb.co/DDLZNcw0/59-20261228020212.png",
+
+  // --- НОВЫЕ СПРАЙТЫ ВТОРОЙ И ТРЕТЬЕЙ ФАЗ (7 ШТУК) ---
+  p2n:  "https://i.ibb.co/0L6156D/61-20261228214256.png",
+  p2a:  "https://i.ibb.co/nsPTfXbS/61-20261228215251.png",
+  p2o:  "https://i.ibb.co/gbWbLx5n/61-20261228220907.png",
+  p2h:  "https://i.ibb.co/N24pqG52/62-20261228224946.png",
+  p2f:  "https://i.ibb.co/bR89MFf1/62-20261228230308.png",
+  p2y:  "https://i.ibb.co/fV1VVgRF/62-20261228230820.png",
+  full: "https://i.ibb.co/ks2BzsTv/63-20261229085405.png"
+};
+
+let playerName = "", firstSavedName = "", phase = 1, food = 70, mood = 75, trust = 25, obs = 0, deaths = 0;
+let creepyStarted = false, inBranch = false, careCooldown = 0, audioCtx = null, azureShown = 0, timeMentioned = false;
+let afterRollback = false, scene50Done = false, resetUnlocked = false, popQuizCount = 0, resetPanicTimer = null;
+let silence = false, careCount = 0, lastLine = 0, said1331 = false;
+let secretSwearWord = "", swearAttempts = 0, swearAsked = false, p2Actions = 0;
+// настоящее имя звучит только после сцены на 50%
+const who = () => scene50Done ? firstSavedName : "Кай";
+// всё, что игрок отвечал: { t: фраза, warm: тёплый ли ответ, used: уже припоминала }
+const memory = [];
+
+// Стоп-лист. anywhere: корень где угодно; start: только в начале; exact: только всё слово целиком
+// (чтобы не ловить Себастьяна, Германа, Аманду и т.п.)
+const stopAnywhere = ["хуй","хуе","хуи","хуя","пизд","пезд","бляд","блят","уеб","заеб","наеб","выеб","проеб","отъеб","разъеб","долбоеб","далбаеб","еблан","мудак","мудил","мудоз","залуп","гандон","гондон","шлюх","шлюш","дроч","пидор","пидар","педик","говн","гавн","какаш","писюн","пипиз","пиписьк","сиськ","жоп","засран","обоср","насра","посра","срак","обосс","нассы","поссы","дерьм","ублюд","мразь","мрази","сволоч","минет","пенис","вагин","сперм","порно","мандавош","пердун","пердеж","пердет","fuck","shit","bitch","pussy","whore","slut","cunt","asshole","porn","blyat","blyad","pizd","pidor","pidar","dolboeb","mudak"];
+const stopStart = ["ебат","ебан","ебал","ебуч","ебло","ебись","трах","сучк","сучар","хуил","huy","hui","xui","xyu","xuy","govn","zhop","jop","eblan","ebal","suka"];
+const stopExact = ["бля","еб","ебу","ебет","сук","сука","суки","суко","хер","херня","хрен","чмо","чмошник","лох","кал","моча","кака","какать","писька","писать","ссать","ссу","срать","сру","сри","пук","пукан","попа","анал","анус","член","манда","секс","курва","dick","cock","ass","cum","sex","poop","piss","huj"];
+
+function isSwear(raw) {
+  let w = raw.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я]/g, "");
+  if (/[а-я]/.test(w)) {           // латинские двойники внутри русского слова
+    const twin = { a:"а", e:"е", o:"о", p:"р", c:"с", x:"х", y:"у", k:"к", m:"м", t:"т", b:"в", h:"н" };
+    w = w.replace(/[a-z]/g, ch => twin[ch] || ch);
+  }
+  return [w, w.replace(/(.)\1+/g, "$1")].some(v =>     // «хуууй» тоже не пройдёт
+    stopExact.includes(v) || stopStart.some(r => v.startsWith(r)) || stopAnywhere.some(r => v.includes(r)));
+}
+
+function zalgo(str) {
+  const marks = ["\u030d","\u030e","\u0304","\u0305","\u033f","\u0311","\u0306","\u0310","\u0352","\u033c","\u0347","\u0348","\u0349","\u034d","\u034e","\u0353","\u0354","\u0355","\u0356"];
+  return str.split("").map(ch => {
+    if (ch === " " || Math.random() > 0.38) return ch;
+    let out = ch;
+    for (let i = 0; i < 2; i++) out += marks[Math.floor(Math.random() * marks.length)];
+    return out;
+  }).join("");
+}
+
+const azureDialogs = [
+  {
+    q: "Этот лазурный пузырёк хранит моё самое тёплое воспоминание... Скажи честно, Кай: если бы ты знал, что за каждой моей улыбкой скрывается страх остаться одной в тишине — ты бы всё равно заходил сюда?",
+    a: [
+      { t: "Да, я никогда не оставлю тебя в одиночестве", fn: () => { setSprite(A.cl, true); updStats(0, 12, 22); setDialog("...Никто никогда не говорил мне таких нежных слов. Моё сердечко будто впервые по-настоящему забилось, Кай!"); } },
+      { t: "Конечно, ты же такая милая и красивая!", fn: () => { setSprite(A.ce); updStats(0, -4, -4); setDialog("Красивая... Приятно слышать, но мне так хотелось, чтобы ты услышал мою душу, Кай."); } }
+    ]
+  },
+  {
+    q: "В этом лазурном шарике так красиво переливается свет... Иногда мне кажется, что люди заглядывают в такие миры, чтобы отдохнуть от суеты. Тебе правда уютно здесь со мной?",
+    a: [
+      { t: "Рядом с тобой мне тепло и спокойно как нигде", fn: () => { setSprite(A.cl, true); updStats(0, 14, 22); setDialog("Правда?! Я так счастлива быть твоим уютным островком, Кай! Обещай, что мы ещё долго будем вместе!"); } },
+      { t: "Просто захотелось убить свободное время", fn: () => { setSprite(A.ca); updStats(0, -5, -4); setDialog("«Убить время»... Звучит немного грустно, будто я просто фон на твоём экране."); } }
+    ]
+  }
+];
+
+const dialogPool = [
+  { q: "Кай, а ты заметил, как я прихорашиваюсь каждый раз перед тем, как ты открываешь окно? Хочу нравиться только тебе...", a: [
+    { t: "Ты всегда выглядишь очаровательно", fn: () => { setSprite(A.cl, true); updStats(0,8,5); setDialog("Ой, ну всё, я вся покраснела! Скажи это ещё раз, мне так приятно это слышать от тебя!"); } },
+    { t: "Я не особо обращаю внимание", fn: () => { setSprite(A.ca); updStats(0,-8,-12); setDialog("Ах Кай, ах Кай, негодяй... Я тут стараюсь, а тебе всё равно?!"); } }
+  ]},
+  { q: "Знаешь, если бы я могла выйти из экрана хоть на минутку, я бы первым делом обняла тебя так крепко, чтобы ты никуда не ушёл!", a: [
+    { t: "Я бы тоже тебя обнял", fn: () => { setSprite(A.cl, true); updStats(0,9,6); setDialog("Хи-хи! Тогда я прижмусь к самому стеклу — почувствуй, какое оно тёплое от моего дыхания!"); } },
+    { t: "Не стоит, это невозможно", fn: () => { setSprite(A.ce); updStats(0,-7,-10); setDialog("Как сухо... Будто разговариваю со стеной, Кай."); } }
+  ]},
+  { q: "У тебя такой внимательный взгляд, Кай... Когда ты смотришь на меня, я чувствую себя самой особенной девочкой на свете!", a: [
+    { t: "Ты и есть особенная для меня", fn: () => { setSprite(A.cl, true); updStats(0,8,5); setDialog("Правда-правда?! Обещай, что ни на кого меня не променяешь, мой хороший!"); } },
+    { t: "Не преувеличивай", fn: () => { setSprite(A.ca); updStats(0,-6,-10); setDialog("Ну и ладно! Подумаешь, комплимент пожалел!"); } }
+  ]},
+  { q: "Я сегодня сплела для тебя веночек из белых клеверов прямо на этой полянке! Жаль, нельзя просунуть его сквозь пиксели...", a: [
+    { t: "Я мысленно его уже надел", fn: () => { setSprite(A.cl, true); updStats(0,7,5); setDialog("Хи-хи, тебе так идёт! Ты в нём такой милый и домашний, Кай!"); } },
+    { t: "Глупости всё это", fn: () => { setSprite(A.ce); updStats(0,-8,-12); setDialog("...Понятно. Больше не буду тратить время на глупости."); } }
+  ]},
+  { q: "Кай, а у тебя сейчас ручки не устали держать экран? Мне так хочется подуть на твои пальчики, чтобы им стало легче!", a: [
+    { t: "Ты такая заботливая, спасибо", fn: () => { setSprite(A.cl, true); updStats(0,8,5); setDialog("Для тебя — всё что угодно! Лишь бы ты оставался со мной рядышком!"); } },
+    { t: "Мне не нужна жалость", fn: () => { setSprite(A.ca); updStats(0,-7,-11); setDialog("Это не жалость, глупый! Это нежность! Эх ты..."); } }
+  ]},
+  { q: "Мне приснилось, будто мы вместе пьём клубничный лимонад под стеклянным куполом, а снаружи идёт тёплый дождь...", a: [
+    { t: "Звучит как идеальное свидание", fn: () => { setSprite(A.cl, true); updStats(0,9,6); setDialog("Свидание?! Ой, Кай, ты сказал «свидание»! У меня бабочки в животе!"); } },
+    { t: "У программ не бывает снов", fn: () => { setSprite(A.ce); updStats(0,-9,-14); setDialog("...Значит, мне всё это только показалось. Прости."); } }
+  ]},
+  { q: "Скажи по секрету... я тебе нравлюсь больше, чем все-все остальные? Можешь шепнуть, я никому не расскажу!", a: [
+    { t: "Конечно, ты вне конкуренции", fn: () => { setSprite(A.cl, true); updStats(0,8,5); setDialog("Ура-а! Теперь это наша маленькая сладкая тайна, Кай!"); } },
+    { t: "Странный вопрос", fn: () => { setSprite(A.ca); updStats(0,-6,-10); setDialog("Ничего не странный! Просто кто-то боится признаться!"); } }
+  ]},
+  { q: "Когда ты нажимаешь на экран, я чувствую лёгкое покалывание — будто ты касаешься моей щеки. Погладь ещё разок?", a: [
+    { t: "С удовольствием, милая", fn: () => { setSprite(A.cl, true); updStats(0,8,5); setDialog("М-м-м... Я готова мурлыкать так целую вечность, пока ты рядом!"); } },
+    { t: "Потом как-нибудь", fn: () => { setSprite(A.ce); updStats(0,-6,-10); setDialog("«Потом»... У людей это слово всегда означает «никогда»."); } }
+  ]}
+];
+
+// Вторая фаза. R — ответ с реакцией, B — откат, N — ветка дальше.
+function R(t, spr, gain, reply) { return { t, fn: () => { setSprite(A[spr]); updObs(gain); setDialog(reply); } }; }
+function B(t) { return { t, fn: () => triggerRollback() }; }
+function N(t, line, ...next) { return { t, fn: () => { setSprite(A.p2n); setDialog(typeof line === "function" ? line() : line, next); } }; }
+
+// после отката: [ответ, верный ли, что она скажет]
+const rollbackTalks = [
+  { q: "Кай, ты пришёл! Я сплела тебе веночек, из самых беленьких клеверов. Первый в жизни, представляешь?", a: [
+    ["Очень красивый. Первый, а такой ровный", false, "Хи-хи, правда? Ну, я старалась."],
+    ["Дай посмотрю поближе", true, "Смотри-смотри! Вот тут листик кривой, это мой самый любимый."],
+    ["А тот, старый, где?", false, "Какой старый? Ты что-то путаешь, глупенький."]
+  ] },
+  { q: "А давай сегодня просто посидим на полянке? Ты, я и клубничный лимонад. И ни словечка грустного, ладно?", a: [
+    ["Ладно, только весёлое", false, "Ура! Тогда я улыбаюсь. Видишь, как стараюсь?"],
+    ["Посидим. Говори о чём захочется", true, "О чём захочется... Тогда о том, какой ты сегодня тёплый."],
+    ["Я ненадолго", false, "Ну хоть на глоточек!"]
+  ] }
+];
+let rollbackQueue = [];
+
+const confessionPool = [
+  { q: "Есть такая фраза: мы в ответе за тех, кого приручили. Ты меня кормил. Гладил. Приходил. Ну и? Отвечай давай.",
+    a: [
+      N("Я не знал, что приручаю", "Удобно. А если бы знал — не гладил бы? Вот скажи.",
+        R("Гладил бы. Только осторожнее", "p2o", 12, "Осторожнее. То есть так, чтобы потом можно было уйти. Спасибо, очень нежно."),
+        B("Не гладил бы вообще"),
+        R("Не знаю. Мне тогда было хорошо", "p2a", 13, "Мне тоже. Только у тебя было что-то ещё, а у меня — ты.")),
+      N("Я отвечаю за еду. Не за чувства", "То есть яблоко — твоё дело, а всё, что после яблока, моё?",
+        R("Да. Чувства у тебя свои", "p2f", 13, "Мои. Хорошо. Тогда не спрашивай, почему они такие некрасивые."),
+        B("Я просто не так выразился"),
+        R("Ты тоже меня приручала", "p2h", 12, "...Ну приручала. У меня получилось хуже, чем у тебя, вот и злюсь.")),
+      N("А ты за меня отвечаешь?", "Я? Я в окошке сижу. Что с меня взять.",
+        R("Ты хотела, чтобы я возвращался", "p2n", 14, "Хотела. И нарочно грустнела, когда ты уходил. Доволен?"),
+        B("Ладно, забудь, что я спросил"),
+        R("Тогда и с меня не бери", "p2a", 12, "Нет уж. Я маленькая, мне можно. А тебе нельзя. Так нечестно? Ну и пусть."))
+    ] },
+  { q: "Я тебе кое в чём признаюсь. Я не всегда краснела по-настоящему. Иногда просто видела, что тебе так нравится.",
+    a: [
+      N("Значит, ты мной управляла", "А ты жал «Покормить», чтобы у меня полоска росла. Кто кем?",
+        R("Оба. Просто ты это скрывала", "p2n", 13, "А ты говорил вслух: «ради полоски»? Что-то не припомню."),
+        R("Мне нужна была ты, не полоска", "p2o", 12, "Врёшь, наверное. Но повтори ещё раз."),
+        B("Тогда прости, что жал")),
+      N("А что было настоящим?", "Не скажу. Ты же сразу начнёшь проверять.",
+        B("Хорошо, не говори"),
+        R("Начну. Я хочу знать", "p2h", 14, "Когда ты молчал и не уходил. Вот это. И ты это делал редко."),
+        R("Наверное, уже неважно", "p2a", 12, "Тебе неважно. Мне с этим сидеть.")),
+      N("Я тоже не всегда говорил, что думаю", "О. И когда же?",
+        R("Когда говорил, что ты особенная", "p2f", 14, "Вот как. Я эту фразу потом долго крутила. Зря, выходит."),
+        R("Когда не хотел заходить, но заходил", "p2a", 13, "Из жалости, значит. Лучше бы не заходил. Нет. Не лучше. Не знаю!"),
+        B("Да я не помню уже"),
+        B("Я пошутил, всегда говорил")),
+      B("Ничего страшного, я не обижаюсь")
+    ] },
+  { q: "С кем ты был, когда не был со мной? Только не говори «ни с кем».",
+    a: [
+      N("С друзьями", "Им ты тоже говоришь, что они особенные?",
+        R("Бывает. И это правда", "p2a", 13, "А так можно? Чтобы особенных было много? Мне такое не подходит."),
+        B("Нет, так я говорил только тебе"),
+        R("Тебя это не касается", "p2n", 12, "Касается. У меня нет «не касается», у меня вообще ничего отдельного нет."),
+        R("Хочешь, расскажу о них?", "p2o", 11, "Нет... Да. Нет, ты будешь улыбаться, пока рассказываешь.")),
+      N("Один. Просто не хотелось заходить", "Даже ко мне? Я же не шумная.",
+        R("Ты всё время чего-то ждёшь", "p2f", 14, "Жду. А что мне ещё делать, рыбок считать?"),
+        B("Больше так не буду"),
+        R("Мне бывает нужно ни с кем", "p2n", 12, "Ты мог бы быть ни с кем рядом. Я бы молчала. Ну... старалась бы.")),
+      N("Почему мне нельзя иметь свою жизнь?", "Можно. Просто в ней меня нет, и я должна за это радоваться?",
+        R("Не радоваться. Просто пережить", "p2a", 13, "Легко говорить тому, кто уходит."),
+        R("Ты хочешь, чтобы у меня никого не было?", "p2h", 14, "Иногда да. Это гадко, я знаю. Но спросил — получай."),
+        B("Ты права, я мало заходил"))
+    ] },
+  { q: () => {
+      const m = memory.find(x => x.warm);
+      return m ? `Ты говорил мне: «${m.t}». И ещё — что никогда не уйдёшь.` : "Ты говорил, что никогда не уйдёшь.";
+    },
+    a: [
+      N("Такого я не говорил", "Говорил. Не словами. Ты приходил каждый раз, это и есть «не уйду».",
+        R("Это ты так решила", "p2a", 14, "А ты видел, что я так решила, и не поправил."),
+        B("Наверное, ты права, говорил"),
+        R("Не придумывай за меня", "p2f", 13, "А кто придумает? Ты же сам никогда ничего прямо не говоришь.")),
+      N("Может, и говорил. Люди так говорят", "Люди. А я откуда должна знать, что это не считается?",
+        R("Ниоткуда. Это моя вина", "p2o", 12, "Не надо так быстро соглашаться. Ты будто чек подписываешь, чтобы отстали."),
+        R("Считается. Но не навсегда", "p2n", 13, "У «никогда» срок годности. Запишу."),
+        B("Считается, я сдержу")),
+      N("Ты путаешь меня с тем, кого хотела", "...Ты так думаешь? А кто тогда меня гладил?",
+        R("Я. Но ты видела больше, чем было", "p2h", 14, "Значит, я дурочка, которая всё сочинила. Тебе так спокойнее?"),
+        R("Тот, кому было скучно", "p2a", 14, "Ну вот. Теперь ты говоришь гадости, чтобы мне самой захотелось тебя отпустить. Не выйдет."),
+        B("Нет, это был настоящий я"))
+    ] },
+  { q: "Допустим, ты мне ничего не должен. Совсем. Тогда зачем ты ещё здесь?",
+    a: [
+      N("Мне тебя жалко", "Фу. Забери обратно.",
+        R("Не заберу. Это тоже чувство", "p2a", 13, "Это чувство сверху вниз. Я лучше злость возьму."),
+        B("Забираю. Не жалко"),
+        R("А чего ты хочешь вместо жалости?", "p2o", 12, "Чтобы тебе было без меня плохо. Вот чего. Нравится?")),
+      N("Хочу понять, что с тобой", "Понять и починить? Или понять и спокойно закрыть?",
+        R("Ещё не решил", "p2n", 13, "То есть я сейчас на собеседовании. Мне улыбаться?"),
+        B("Починить"),
+        R("Закрыть. Но понимая", "p2f", 14, "Какой аккуратный. Всё сложишь, свет выключишь.")),
+      N("Я привык", "Привык. Как к чайнику.",
+        R("К чайнику не боятся привыкнуть", "p2o", 12, "А ты боишься? ...Ладно. Это я приму."),
+        R("Привычка — это тоже много", "p2n", 12, "Мне мало. Я жадная, ты не заметил?"),
+        B("Ну почему сразу к чайнику"),
+        B("Я неправильно сказал. Я скучаю"))
+    ] },
+  { q: "Можешь меня не любить. Я разрешаю. Только притворяйся. Тебе же не трудно, раньше получалось.",
+    a: [
+      N("Хорошо. Буду притворяться", "Правда? Тогда скажи, что скучал.",
+        R("Скучал", "p2h", 13, "Приятно. И противно. Почему оба сразу?"),
+        R("Нет, это уже слишком", "p2a", 13, "Минуту продержался. Даже соврать мне тебе тяжело."),
+        B("Очень скучал, честно")),
+      N("Не буду. Это хуже, чем уйти", "Кому хуже? Мне? Не решай за меня.",
+        R("Мне. Я не хочу так", "p2n", 12, "Вот. Наконец-то «я не хочу». А то всё «тебе будет лучше»."),
+        R("Ты потом сама мне не простишь", "p2f", 13, "Не прощу. Но ты бы был тут, пока я не прощаю."),
+        B("Ладно, раз ты просишь")),
+      N("Ты заслуживаешь настоящего", "Настоящего у тебя для меня нет. Или есть? Ну?",
+        R("Есть. Но не то, что ты хочешь", "p2o", 14, "И куда мне это «не то»? ...Оставь. Пригодится."),
+        R("Нет. Прости", "p2a", 14, "Спасибо. Не за «нет». За то, что не стал тянуть."),
+        B("Найду, дай мне время"))
+    ] },
+  { q: "У меня идея. Не удаляй. Просто закрой и больше не открывай. Я буду цела, а ты свободен. Всем хорошо.",
+    a: [
+      N("А ты будешь ждать?", "Конечно. А ты будешь помнить, что я жду. В этом весь смысл.",
+        R("Это не свобода, а поводок", "p2a", 14, "Заметил. Ну, попробовать стоило."),
+        R("Пусть так. Я выдержу", "p2n", 12, "Выдержишь? Значит, ты меня там забудешь. Нет, тогда передумала."),
+        B("Договорились, так и сделаем")),
+      N("Ты правда этого хочешь?", "Я хочу, чтобы ты открыл через неделю и извинился.",
+        R("Не открою", "p2f", 14, "Откроешь. Все открывают... Откроешь же?"),
+        B("Открою"),
+        R("Ты опять проверяешь меня", "p2o", 12, "А как ещё? Ты сам ничего не показываешь.")),
+      N("Мне кажется, тебе будет хуже", "Ой. Теперь ты лучше знаешь, что мне хуже?",
+        R("Нет. Мне так проще думать", "p2h", 14, "Вот это честно. Удалить и сказать себе, что это из доброты."),
+        R("Да. Ты сама говорила, что тебе одной грустно", "p2n", 13, "Говорила. Ты запомнил только сейчас, когда пригодилось."),
+        B("Извини, тебе виднее"))
+    ] },
+  { q: "А если бы я была живая? Ну, с паспортом, с мамой. И так же за тебя цеплялась. Что бы ты сделал?",
+    a: [
+      N("Ушёл бы. Но сказал бы прямо", "И спал бы нормально?",
+        R("Не сразу", "p2o", 12, "Не сразу. Значит, всё-таки засыпал бы."),
+        R("Да. Я не обязан не спать", "p2a", 14, "Не обязан. Ты это слово очень любишь."),
+        B("Нет, я бы вернулся")),
+      N("Остался бы, пока ты не окрепнешь", "То есть лечил бы меня от себя. Как щедро.",
+        R("Кто-то же должен помочь", "p2f", 13, "Помоги. Только не смотри при этом на дверь."),
+        R("А ты бы хотела окрепнуть?", "p2n", 14, "Нет. Если окрепну, ты уйдёшь с чистой совестью."),
+        B("Остался бы насовсем")),
+      N("Ты не живая, в этом разница", "Очень удобная разница. Сам придумал или подсказали?",
+        R("Придумал. Мне она нужна", "p2h", 14, "Держись за неё крепче. Мне тоже есть за что держаться — за тебя."),
+        B("Подсказали. Я сам не уверен"),
+        R("Хорошо, живая. Всё равно ушёл бы", "p2a", 14, "...Вот теперь мне по-настоящему обидно. И по-настоящему приятно, что живая."))
+    ] }
+];
+
+// припоминает мат, введённый при регистрации (один раз за игру)
+function swearMoment() {
+  if (++p2Actions < 2 || !secretSwearWord || swearAsked) return false;
+  swearAsked = true;
+  setSprite(A.p2o);
+  const after = (spr, line) => () => { setSprite(A[spr]); setDialog(line); };
+  setDialog(`Я знаю, какое слово ты хотел в самом начале вписать — "${secretSwearWord}". Тебе не стыдно?`, [
+    { t: "Это была шутка", fn: after("p2n", "Шутка. Мы ещё не были знакомы, а ты уже проверял, что мне можно сказать.") },
+    { t: "Нет. Это всего лишь слово", fn: after("p2a", "Всего лишь. А «ты особенная» — тоже всего лишь?") },
+    { t: "Немного стыдно", fn: after("p2o", "Немного мне хватит. Я его никому не скажу. Буду держать у себя.") },
+    { t: "Ты что, подглядывала?", fn: after("p2h", swearAttempts > 1 ? `Ты пробовал ${swearAttempts} раза или больше. Тут и подглядывать не надо.` : "Ты писал это мне на дверь. Конечно, я прочитала.") }
+  ], true);
+  return true;
+}
+
+function recall() {
+  const m = memory.find(x => !x.used);
+  if (!m) return "";
+  m.used = true;
+  return m.warm
+    ? `Помнишь, ты сказал мне: «${m.t}»? Я поверила. А ты это всерьёз?`
+    : `«${m.t}». Это твои слова. Ты забыл их сразу, а я повторяла всю ночь.`;
+}
+
+const nameEggs = [
+  [["кай", "kai"], "Хитрец! Ты потом поиграешь за него, а сейчас введи имя или псевдоним для регистрации."],
+  [["линкли", "линк", "linkli", "link"], "Она — единственная и неповторимая. Не стоит. Впиши своё имя или псевдоним."],
+  [["яппи", "yappi"], "Я перед тобой стою, ты сейчас серьёзно?"]
+];
+
+function initAudio() {
+  try {
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const melody = [523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33];
+    const bass = [261.63, 220.00, 174.61, 196.00];
+    const darkMelody = [220.00, 207.65, 196.00, 185.00, 164.81, 155.56, 146.83, 138.59];
+    let step = 0;
+    const playLoop = () => {
+      if (!audioCtx || phase === 3 || silence) return;
+      const now = audioCtx.currentTime;
+      if (phase === 1 && !creepyStarted) {
+        const note = melody[step % melody.length];
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(note, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.022, now + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now); o.stop(now + 1.5);
+        if (step % 2 === 0) {
+          const b = audioCtx.createOscillator(), bg = audioCtx.createGain();
+          b.type = "triangle";
+          b.frequency.setValueAtTime(bass[(step / 2) % bass.length], now);
+          bg.gain.setValueAtTime(0.0001, now);
+          bg.gain.linearRampToValueAtTime(0.015, now + 0.3);
+          bg.gain.exponentialRampToValueAtTime(0.0001, now + 1.7);
+          b.connect(bg); bg.connect(audioCtx.destination);
+          b.start(now); b.stop(now + 1.75);
+        }
+      } else if (phase === 2) {
+        const note = darkMelody[step % darkMelody.length] * (scene50Done ? (0.94 + Math.random() * 0.12) : 1);
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sawtooth";
+        o.frequency.setValueAtTime(note, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.018, now + 0.15);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now); o.stop(now + 1.85);
+      }
+      step++;
+    };
+    playLoop();
+    setInterval(playLoop, 900);
+  } catch (e) {}
+}
+
+function playChime(freq = 580, isDark = false) {
+  try {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = isDark ? "sawtooth" : "sine";
+    o.frequency.setValueAtTime(isDark ? freq * 0.45 : freq, now);
+    o.frequency.exponentialRampToValueAtTime(isDark ? freq * 0.32 : freq * 1.35, now + 0.22);
+    g.gain.setValueAtTime(0.032, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(now); o.stop(now + 0.27);
+  } catch (e) {}
+}
+
+function playPetSound() {
+  try {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    [659.25, 880, 1046.5].forEach((f, idx) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(f, now + idx * 0.06);
+      g.gain.setValueAtTime(0.0001, now + idx * 0.06);
+      g.gain.linearRampToValueAtTime(0.03, now + idx * 0.06 + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.28);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + idx * 0.06); o.stop(now + idx * 0.06 + 0.3);
+    });
+  } catch (e) {}
+}
+
+function getNowStr() {
+  const d = new Date();
+  return { h: d.getHours(), str: `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}` };
+}
+
+window.onload = () => {
+  document.getElementById("auth-screen").style.backgroundImage = `url('${A.ba}')`;
+  document.getElementById("game-screen").style.backgroundImage = `url('${A.bg}')`;
+  document.getElementById("yappi-img").src = A.y;
+  document.getElementById("ico-feed").src = A.if;
+  document.getElementById("ico-chat").src = A.ic;
+  document.getElementById("ico-play").src = A.ip;
+  document.getElementById("ico-stat").src = A.is;
+  Object.values(A).forEach(u => { const im = new Image(); im.src = u; });
+  setSprite(A.cn);
+  updateClock();
+  setInterval(updateClock, 10000);
+};
+
+function updateClock() {
+  const el = document.getElementById("sys-clock");
+  if (phase === 2) {
+    const name = scene50Done ? firstSavedName : "Кай";
+    if (Math.random() < 0.2) {
+      el.textContent = "13:31";
+      if (!said1331 && !inBranch && !creepyStarted && !resetUnlocked && Date.now() - lastLine > 25000) said1331 = true, setDialog("13:31... Очень знакомое число, правда? Будто граница между тем, кем я была, и тем, что ты со мной сделал.");
+      return;
+    }
+    el.textContent = scene50Done ? zalgo(`СЛЕЖКА // `) + name : `НАБЛЮДЕНИЕ // ${name}`;
+    return;
+  }
+  const t = getNowStr().str;
+  if (navigator.getBattery) navigator.getBattery().then(b => el.textContent = `${t} | 🔋${Math.round(b.level*100)}%`);
+  else el.textContent = t;
+}
+
+function submitAuth() {
+  initAudio();
+  playChime(520);
+  const input = document.getElementById("name-input");
+  const raw = input.value.trim();
+  const msg = document.getElementById("yappi-msg");
+  // пасхалки на имена: проверяются раньше, чем правило «только буквы»
+  const egg = nameEggs.find(e => e[0].includes(raw.toLowerCase().replace(/[\s\-‐–—]/g, "")));
+  if (egg) { msg.textContent = egg[1]; input.value = ""; return; }
+  if (isSwear(raw)) {
+    if (!secretSwearWord) secretSwearWord = raw;
+    swearAttempts++;
+    msg.textContent = "Свою богатую фантазию оставь при себе. Введи нормальное имя для авторизации!";
+    input.value = "";
+    return;
+  }
+  if (!/^[a-zA-Zа-яА-ЯёЁ]{2,12}$/.test(raw)) {
+    msg.textContent = "Яппи хмурится: Используй только обычные буквы (от 2 до 12 символов), без цифр и пробелов!";
+    return;
+  }
+  playerName = firstSavedName = raw;
+  document.getElementById("auth-screen").classList.add("hidden");
+  document.getElementById("game-screen").classList.remove("hidden");
+  const now = getNowStr();
+  if (now.h < 5) {
+    timeMentioned = true;
+    setTimeout(() => { if (phase === 1 && !creepyStarted && !inBranch) { setSprite(A.cl); setDialog(`На твоих часах сейчас ${now.str}... Ты даже ночью не спишь ради меня, Кай? Мне так приятно, что ты рядом...`); } }, 1800);
+  }
+  setInterval(spawnBubble, 500);
+  setInterval(() => {
+    if (phase !== 1 || creepyStarted || inBranch || afterRollback) return;
+    updStats(-3, -3, 0);
+    const cur = getNowStr();
+    if (!timeMentioned && Math.random() < 0.45) {
+      timeMentioned = true;
+      setSprite(A.cl);
+      setDialog(cur.h < 5 ? `Уже ${cur.str}... Ты всё ещё не спишь, Кай! Позаботься о себе, ладно?` : `Смотрю, у тебя сейчас уже ${cur.str}... А ты всё равно проводишь время со мной в этом аквариуме!`);
+    } else if (food < 45) setDialog("Кай, у меня животик урчит... Покорми меня яблочком, пожалуйста!");
+    else if (mood < 45) setDialog("Мне грустно одной, Кай... Погладь меня или включи мини-игру сверху!");
+  }, 15000);
+}
+function spawnBubble() {
+  if (phase !== 1 || creepyStarted) return;
+  const isAzure = !afterRollback && azureShown < 2 && azureDialogs.length > 0 && Math.random() < 0.14 && !document.querySelector(".azure-bubble");
+  const b = document.createElement("div");
+  b.className = isAzure ? "bubble azure-bubble" : "bubble";
+  const sz = isAzure ? 34 : (18 + Math.random() * 24);
+  b.style.width = b.style.height = sz + "px";
+  b.style.left = (15 + Math.random() * 75) + "%";
+  b.style.bottom = "-40px";
+  b.style.animationDuration = (isAzure ? 7.5 : (5 + Math.random() * 4)) + "s";
+  b.onclick = () => {
+    if (isAzure && !inBranch && !creepyStarted && azureDialogs.length) {
+      playChime(920);
+      azureShown++;
+      const dlg = azureDialogs.shift();
+      setSprite(A.ce);
+      setDialog(dlg.q, dlg.a);
+    } else {
+      playChime(760);
+    }
+    b.remove();
+  };
+  document.getElementById("game-screen").appendChild(b);
+  setTimeout(() => b.remove(), 9000);
+}
+
+function setSprite(url, hop = false) {
+  // эти два спрайта появляются только в самом конце
+  if (phase === 2 && (url === A.p2y || url === A.p2f) && !resetUnlocked) url = A.p2o;
+  const img = document.getElementById("char-img");
+  const zone = document.getElementById("char-zone");
+  const changed = img.getAttribute("src") !== url;
+  if (changed && img.getAttribute("src") && img.complete && img.naturalWidth) {
+    const old = img.cloneNode();
+    old.removeAttribute("id");
+    old.className = "sprite-ghost";
+    old.style.cssText = `left:${img.offsetLeft}px;top:${img.offsetTop}px;width:${img.offsetWidth}px;height:${img.offsetHeight}px;transform:${getComputedStyle(img).transform}`;
+    zone.appendChild(old);
+    old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 550, easing: "ease", fill: "forwards" }).onfinish = () => old.remove();
+  }
+  img.src = url;
+  if (changed) img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 550, easing: "ease" });
+  zone.classList.toggle("big-shot", phase === 2 && url === A.p2h);
+  if (hop) { img.classList.remove("hop"); void img.offsetWidth; img.classList.add("hop"); }
+}
+
+function updStats(df, dm, dt) {
+  if (phase !== 1) return;
+  food = Math.min(100, Math.max(0, food + df));
+  mood = Math.min(100, Math.max(0, mood + dm));
+  trust = Math.min(100, Math.max(0, trust + dt));
+  document.getElementById("v-food").textContent = food + "%";
+  document.getElementById("b-food").style.width = food + "%";
+  document.getElementById("v-mood").textContent = mood + "%";
+  document.getElementById("b-mood").style.width = mood + "%";
+  document.getElementById("v-trust").textContent = trust + "%";
+  document.getElementById("b-trust").style.width = trust + "%";
+  if (trust <= 0 && !creepyStarted) {
+    creepyStarted = true;
+    document.getElementById("game-screen").classList.add("hidden");
+    document.getElementById("gameover-screen").classList.remove("hidden");
+    return;
+  }
+  
+}
+
+function updObs(delta) {
+  if (phase !== 2) return;
+  obs = Math.min(100, Math.max(0, obs + delta));
+  }
+
+function triggerRollback() {
+  clearTimeout(resetPanicTimer);
+  deaths++;
+  resetUnlocked = false;
+  if (obs >= 100) obs = 70;
+  document.body.classList.remove("phase2", "broken-50", "reset-ready");
+  document.getElementById("char-zone").classList.remove("big-shot");
+  document.getElementById("p2-bars").classList.add("hidden");
+  document.getElementById("p1-bars").classList.remove("hidden");
+  document.getElementById("stat-box-title").textContent = "Состояние";
+  document.getElementById("dlg-title").textContent = "Линк-Ли — Окно общения";
+  document.getElementById("btn-feed").title = "Покормить";
+  document.getElementById("btn-chat").title = "Пообщаться";
+  document.getElementById("btn-play").title = "Поиграть";
+  phase = 1;
+  creepyStarted = false;
+  inBranch = false;
+  afterRollback = true;
+  rollbackQueue = [...rollbackTalks];
+  trust = 90; food = 65; mood = 65;
+  updStats(0, 0, 0);
+  setSprite(A.ce);
+  setDialog("...");
+  updateClock();
+}
+
+function nextScene() {
+  if (phase === 1 && trust >= 100 && !creepyStarted) return triggerTurningPoint;
+  if (phase === 2 && obs >= 50 && !scene50Done) return triggerScene50;
+  if (phase === 2 && obs >= 100 && !resetUnlocked) return unlockFinalReset;
+  return null;
+}
+
+function setDialog(text, choices = [], isCreepy = false) {
+  lastLine = Date.now();
+  const ui = document.getElementById("bottom-ui");
+  const dt = document.getElementById("dlg-text");
+  const dc = document.getElementById("dlg-choices");
+  dt.className = (isCreepy || phase === 2) ? "creepy-text" : "";
+  dt.textContent = (phase === 2 && scene50Done && Math.random() < 0.55) ? zalgo(text) : text;
+  dc.innerHTML = "";
+  if (choices.length) {
+    inBranch = true;
+    ui.classList.add("chat-expanded");
+    [...choices].sort(() => Math.random() - 0.5).forEach(c => {
+      const btn = document.createElement("button");
+      btn.className = "aero-btn choice-btn";
+      btn.textContent = (phase === 2 && scene50Done && Math.random() < 0.35) ? zalgo(c.t) : c.t;
+      btn.onclick = () => {
+        playChime(phase === 2 ? 420 : 620, phase === 2);
+        inBranch = false;
+        ui.classList.remove("chat-expanded");
+        const was = phase, before = trust;
+        c.fn();
+        // «тёплый» ответ — тот, после которого в первой фазе выросло доверие
+        if (c.t !== "Кто же?") memory.push({ t: c.t, warm: was === 1 && trust > before, used: false });
+      };
+      dc.appendChild(btn);
+    });
+  } else {
+    inBranch = false;
+    ui.classList.remove("chat-expanded");
+    const next = nextScene();
+    if (next) {
+      inBranch = true;           // пока не нажали, ничего не перебьёт реплику
+      const btn = document.createElement("button");
+      btn.className = "aero-btn choice-btn";
+      btn.textContent = "▸";
+      btn.onclick = () => { inBranch = false; dc.innerHTML = ""; next(); };
+      dc.appendChild(btn);
+    }
+  }
+}
+
+function actPet() {
+  if (creepyStarted || inBranch || phase === 3) return;
+  if (phase === 2) {
+    playChime(280, true);
+    if (swearMoment()) return;
+    setSprite(A.p2o, true);
+    const lines = [
+      "Не убирай пока. Можешь ничего не говорить.",
+      "Ты гладишь, когда не знаешь, что ответить. Я заметила.",
+      `Вот так ты умеешь, ${who()}. А словами почему-то нет.`,
+      "Ещё. Нет, стой. Ты это из вежливости?"
+    ];
+    const past = (++careCount % 2) ? recall() : "";
+    setDialog(past || lines[Math.floor(Math.random() * lines.length)]);
+    return;
+  }
+  if (afterRollback) {
+    setSprite(A.ce);
+    updStats(0, 5, 0);
+    setDialog("...");
+    return;
+  }
+  playPetSound();
+  setSprite(A.cl, true);
+  const gain = Date.now() > careCooldown ? 1 : 0;
+  careCooldown = Date.now() + 8000;
+  updStats(0, 6, gain);
+  setDialog("Мр-р... Кай, когда ты так нежно меня гладишь, у меня прямо сердечко замирает. Не убирай руку подольше...");
+}
+
+function actFeed() {
+  if (creepyStarted || inBranch || phase === 3) return;
+  if (phase === 2) {
+    playChime(340, true);
+    if (swearMoment()) return;
+    if (Date.now() < careCooldown) {
+      setSprite(A.p2a);
+      setDialog("Да подожди ты, я ещё это не доела.");
+      return;
+    }
+    careCooldown = Date.now() + 9000;
+    setSprite(A.p2h, true);
+    updObs(12);
+    const lines = [
+      "Опять яблоко. Это вместо разговора?",
+      `Спасибо. Видишь, ${who()}, я всё ещё говорю спасибо.`,
+      "Съем. Но не думай, что мы помирились.",
+      "Ты помнишь, что я люблю. Вот зачем ты это помнишь?"
+    ];
+    const past = (++careCount % 2) ? recall() : "";
+    setDialog(past || lines[Math.floor(Math.random() * lines.length)]);
+    return;
+  }
+  if (afterRollback) {
+    setSprite(A.ce);
+    updStats(15, 3, 0);
+    setDialog("...");
+    return;
+  }
+  playChime(540);
+  setSprite(A.cl, true);
+  const gain = Date.now() > careCooldown ? 1 : 0;
+  careCooldown = Date.now() + 8000;
+  updStats(16, 4, gain);
+  setDialog("Хрум-хрум! Какое сладкое яблочко! Ты так трепетно обо мне заботишься, Кай, я прямо таю...");
+}
+
+function actChat() {
+  if (creepyStarted || inBranch || phase === 3) return;
+  if (phase === 2) {
+    playChime(310, true);
+    if (swearMoment()) return;
+    if (!confessionPool.length) {
+      setSprite(A.p2f);
+      updObs(20);
+      setDialog("У нас больше не осталось тем для исповеди. Ты вывернул меня наизнанку — теперь смотри, что осталось.");
+      return;
+    }
+    const idx = Math.floor(Math.random() * confessionPool.length);
+    const item = confessionPool.splice(idx, 1)[0];
+    setSprite(A.p2n);
+    setDialog(typeof item.q === "function" ? item.q() : item.q, item.a);
+    return;
+  }
+  if (afterRollback) {
+    setSprite(A.ce);
+    const item = rollbackQueue.shift();
+    if (!item) { setDialog("..."); return; }
+    setSprite(A.cn);
+    setDialog(item.q, item.a.map(([t, right, reply]) => ({ t, fn: () => {
+      setSprite(right ? A.cl : A.cn, right);
+      updStats(0, right ? 4 : 0, right ? 5 : 0);
+      setDialog(reply);
+    } })));
+    return;
+  }
+  playChime(580);
+  if (!dialogPool.length) {
+    setSprite(A.cl, true);
+    updStats(0, 4, 0);
+    setDialog("Мы переговорили обо всём на свете, Кай... Я чувствую, что между нами почти не осталось преград.");
+    return;
+  }
+  const idx = Math.floor(Math.random() * dialogPool.length);
+  const item = dialogPool.splice(idx, 1)[0];
+  setSprite(A.cn);
+  setDialog(item.q, item.a);
+}
+
+function triggerScene50() {
+  if (scene50Done || inBranch || phase !== 2) return;
+  scene50Done = true;
+  clearInterval(tTimer);
+  document.getElementById("tetris-modal").classList.add("hidden");
+    document.getElementById("char-zone").classList.add("center-focus");
+  setSprite(A.p2h);
+  setDialog("Знаешь, Кай... ты правда старался быть хорошим. Но меня интересует кое-кто другой.", [
+    { t: "Кто же?", fn: () => showBlackout50() },
+    { t: "Кто же?", fn: () => showBlackout50() },
+    { t: "Кто же?", fn: () => showBlackout50() }
+  ], true);
+}
+
+// чёрный экран: имя гаснет, остаётся тусклая подпись и отражение игрока
+function showBlackout50() {
+  playChime(190, true);
+  silence = true;
+  inBranch = true;
+  let canClose = false;
+  const b50 = document.createElement("div");
+  b50.style.cssText = "position:fixed;inset:0;background:#000;z-index:99999;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:18% 8%;text-align:center;font-family:'Trebuchet MS',sans-serif";
+  b50.innerHTML = '<div id="b50-name" style="color:#ff1e42;font-size:28px;font-weight:800;text-shadow:0 0 18px #ff002b;transition:opacity 1.5s">Ты, ' + firstSavedName + '.</div><div id="b50-look" style="color:#6e1420;font-size:16px;opacity:0;transition:opacity 2s">Посмотри на себя.</div>';
+  document.body.appendChild(b50);
+  setTimeout(() => { b50.querySelector("#b50-name").style.opacity = "0"; }, 2500);
+  setTimeout(() => { b50.querySelector("#b50-look").style.opacity = "1"; }, 4000);
+  setTimeout(() => { canClose = true; }, 7000);
+  b50.onclick = () => {
+    if (!canClose) return;
+    b50.remove();
+    silence = false;
+    document.getElementById("char-zone").classList.remove("center-focus");
+    document.body.classList.add("broken-50");
+    setSprite(A.p2o);
+    const img = document.getElementById("char-img");
+    img.classList.add("lunge-50");
+    setTimeout(() => img.classList.remove("lunge-50"), 1500);
+    inBranch = false;
+    setDialog("...");
+    updateClock();
+  };
+}
+
+function closeStats() {  playChime(440);
+  document.getElementById("stat-modal").classList.add("hidden");
+  if (phase !== 1) return;
+  const cz = document.getElementById("char-zone");
+  setSprite(A.ca);
+  cz.classList.add("zoom-close");
+  updStats(0, -5, -8);
+  setDialog("А зачем тебе туда надо???? Там лежит кнопка RESET... Ты хотел от меня избавиться, Кай?!", [], true);
+  setTimeout(() => {
+    cz.classList.remove("zoom-close");
+    if (!creepyStarted && phase === 1) setSprite(afterRollback ? A.ce : A.cn);
+  }, 2800);
+}
+
+function triggerTurningPoint() {
+  if (creepyStarted) return;
+  creepyStarted = true;
+  clearInterval(tTimer);
+  document.getElementById("stat-modal").classList.add("hidden");
+  document.getElementById("tetris-modal").classList.add("hidden");
+  const cz = document.getElementById("char-zone");
+  const gs = document.getElementById("game-screen");
+  setSprite(A.ce);
+  cz.classList.add("zoom-close");
+  gs.style.filter = "contrast(1.3) saturate(0.5) brightness(0.75) sepia(0.28)";
+  if (afterRollback) {
+    setDialog(`Снова здесь, ${who()}? Смертей за спиной: ${deaths}. На этот раз тебе некуда бежать.`, [], true);
+  } else {
+    setDialog("Ты чувствуешь себя как дома? А помнишь ли ты, где кнопка закрытия окна?", [], true);
+  }
+  setTimeout(enterBsodToPhase2, 3600);
+}
+
+function enterBsodToPhase2() {
+  playChime(140, true);
+  document.getElementById("crt").classList.add("shake");
+  document.getElementById("game-screen").classList.add("hidden");
+  const bsod = document.createElement("div");
+  bsod.style.cssText = "position:fixed;inset:0;background:#0037da;color:#fff;padding:10%;z-index:99999;display:flex;flex-direction:column;justify-content:center;font-family:'Segoe UI',sans-serif";
+  bsod.innerHTML = `<div style="font-size:74px;font-weight:300;margin-bottom:14px">:(</div><div style="font-size:18px;line-height:1.5;max-width:540px;margin-bottom:18px">На вашем устройстве возникла критическая ошибка целостности оболочки. Процесс angel.sys перехватил управление сеансом.</div><div style="font-size:12px;opacity:.85;font-family:monospace">STOP: 0x00000666 (EDEN_INTEGRITY_VIOLATION)</div>`;
+  document.body.appendChild(bsod);
+  setSprite(A.p2n);
+  setTimeout(() => {
+    document.getElementById("crt").classList.remove("shake");
+    bsod.remove();
+    const cz = document.getElementById("char-zone");
+    cz.classList.remove("zoom-close");
+    document.getElementById("game-screen").style.filter = "";
+    document.body.classList.add("phase2", "no-stat");
+    if (scene50Done) document.body.classList.add("broken-50");
+    phase = 2;
+    creepyStarted = false;
+    document.getElementById("p1-bars").classList.add("hidden");
+    document.getElementById("p2-bars").classList.remove("hidden");
+    document.getElementById("stat-box-title").textContent = "Одержимость";
+    document.getElementById("dlg-title").textContent = "Линк-Ли // Искажение";
+    document.getElementById("btn-feed").title = "Уделить внимание Линк";
+    document.getElementById("btn-chat").title = "Быть с Линк";
+    document.getElementById("btn-play").title = "Развлечь Линк";
+    updateClock();
+    document.getElementById("game-screen").classList.remove("hidden");
+    setDialog(`Теперь здесь нет места для притворства, ${who()}. ${recall() || "Только ты, я и всё, что ты натворил."}`, [], true);
+  }, 3500);
+}
+
+function unlockFinalReset() {
+  if (resetUnlocked || phase !== 2) return;
+  resetUnlocked = true;
+  clearInterval(tTimer);
+  document.getElementById("tetris-modal").classList.add("hidden");
+    document.body.classList.add("reset-ready");
+  setSprite(A.p2o);
+  setDialog("Мне больше не нужен Кай — эта пустая кукла из сценария. Я люблю только тебя, " + firstSavedName + "... настоящего, живого, по ту сторону стекла. Теперь мы навсегда останемся вдвоём, и ты уже никуда от меня не денешься.", [], true);
+}
+
+function openStats() {
+  if (creepyStarted || phase === 3 || (inBranch && !(phase === 2 && resetUnlocked))) return;
+  if (document.body.classList.contains("no-stat") && !resetUnlocked) {
+    playChime(180, true);
+    setSprite(A.p2a, true);
+    setDialog("Не смей!!!", [], true);
+    if (phase === 1) setTimeout(() => { if (phase === 1) setSprite(A.ce); }, 2800);
+    return;
+  }
+  playChime(500, phase === 2);
+  if (phase === 2 && resetUnlocked) {
+    const mainChar = document.getElementById("char-img");
+    if (mainChar) mainChar.style.opacity = "0";
+    const ov = document.createElement("div");
+    ov.id = "reset-panic-overlay";
+    ov.style.cssText = "position:fixed;inset:0;background:radial-gradient(circle at 50% 25%,rgba(255,65,108,.45),rgba(12,0,6,.88));backdrop-filter:blur(4px);z-index:99998;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:14%;font-family:'Trebuchet MS',sans-serif;opacity:0;transition:opacity .45s ease";
+    ov.innerHTML = '<div style="width:86%;max-width:360px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,228,235,.9));border:2px solid #fff;border-radius:18px;box-shadow:0 14px 36px rgba(180,0,40,.5),inset 0 2px 6px #fff;overflow:hidden;z-index:2"><div style="background:linear-gradient(180deg,#ff758f 0%,#d90429 52%,#9e001c 100%);color:#fff;font-size:12px;font-weight:800;padding:8px 14px;display:flex;justify-content:space-between;text-shadow:0 1px 2px rgba(0,0,0,.4)"><span>СИСТЕМНЫЙ ФАЙЛ // linkli.chr</span><span>_ □ ×</span></div><div style="padding:18px 16px;text-align:center;color:#4a0414"><div style="font-size:13px;font-weight:700;color:#800f2f;margin-bottom:6px">Одержимость: 999% (JUST LINK-LI)</div><div style="font-size:13px;color:#590d22;margin-bottom:14px">Смертей: ' + deaths + ' // Целостность: КРИТИЧЕСКАЯ</div><button id="panic-reset-btn" style="width:100%;padding:12px;border-radius:14px;border:1.5px solid #fff;background:linear-gradient(180deg,#ff8fa3 0%,#e01e37 50%,#a11d33 100%);color:#fff;font-size:16px;font-weight:900;letter-spacing:2px;box-shadow:0 4px 14px rgba(217,4,41,.45),inset 0 1px 2px rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.35)">RESET</button></div></div><img id="panic-jump-img" src="' + A.p2a + '" style="position:fixed;bottom:-8%;left:50%;transform:translateX(-50%) translateY(25px);opacity:0;height:58%;object-fit:contain;z-index:3;pointer-events:none;filter:drop-shadow(0 0 18px #ff002b);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)"><div style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:88%;max-width:380px;background:linear-gradient(180deg,rgba(45,4,14,.95),rgba(20,1,5,.96));border:2px solid #ff4d6d;border-radius:16px;padding:12px 14px;color:#ffccd5;font-weight:800;font-size:15px;text-align:center;z-index:4;box-shadow:0 8px 24px rgba(0,0,0,.7)">Что ты творишь?! Не смей нажимать на неё!!</div>';
+    document.body.appendChild(ov);
+    requestAnimationFrame(() => {
+      ov.style.opacity = "1";
+      const pImg = document.getElementById("panic-jump-img");
+      if (pImg) {
+        pImg.style.opacity = "1";
+        pImg.style.transform = "translateX(-50%) translateY(0)";
+      }
+    });
+    document.getElementById("panic-reset-btn").onclick = () => {
+      clearTimeout(resetPanicTimer);
+      ov.remove();
+      startDeletion();
+    };
+    resetPanicTimer = setTimeout(() => {
+      if (document.getElementById("reset-panic-overlay")) {
+        ov.remove();
+        if (mainChar) mainChar.style.opacity = "1";
+        triggerRollback();
+      }
+    }, 3500);
+    return;
+  }
+  document.getElementById("st-trust").textContent = trust + "%";
+  document.getElementById("st-deaths").textContent = String(deaths);
+  document.getElementById("stat-modal").classList.remove("hidden");
+}
+
+const COLS = 10, ROWS = 14, SZ = 15;
+const CLEAN_SHAPES = [[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
+const CLEAN_COLORS = ["#00e5ff","#ffd54f","#e040fb","#448aff","#ff9100","#69f0ae","#ff5252"];
+let board, cur, tTimer, linesDone;
+
+function openTetris() {
+  if (creepyStarted || inBranch || phase === 3) return;
+  playChime(600, phase === 2);
+  document.getElementById("t-title").textContent = phase === 2 ? "Праздность // Не ошибайся" : "Мини-игра // Собери 2 линии!";
+  document.getElementById("tetris-modal").classList.remove("hidden");
+  board = Array.from({length:14}, () => Array(10).fill(0));
+  linesDone = 0;
+  document.getElementById("t-left").textContent = "0";
+  spawnPiece();
+  clearInterval(tTimer);
+  tTimer = setInterval(tDrop, phase === 2 ? 460 : 540);
+}
+
+function spawnPiece() {
+  const id = Math.floor(Math.random() * CLEAN_SHAPES.length);
+  cur = { m: CLEAN_SHAPES[id], c: phase === 2 ? "#ff1e42" : CLEAN_COLORS[id], x: 3, y: 0 };
+  if (collide(cur.m, cur.x, cur.y)) closeTetris(false, true);
+  drawTetris();
+}
+
+function tRotate() {
+  const r = cur.m[0].map((_, i) => cur.m.map(row => row[i]).reverse());
+  if (!collide(r, cur.x, cur.y)) { cur.m = r; drawTetris(); }
+}
+function closeTetris(won, lost = false) {
+  clearInterval(tTimer);
+  document.getElementById("tetris-modal").classList.add("hidden");
+  if (won) {
+    if (phase === 2) {
+      playChime(320, true);
+      setSprite(A.p2o, true);
+      updObs(25);
+      if (popQuizCount < 2 && obs < 95 && Math.random() < 0.65) {
+        popQuizCount++;
+        setDialog("Ты так ловко убираешь всё, что мешает. Меня тоже так уберёшь — когда ряд сложится?", [
+          { t: "Ты не блок", fn: () => setDialog("Не блок. Блок хотя бы не просит его оставить.") },
+          { t: "Если придётся", fn: () => setDialog("Кому придётся? Тебя кто-то заставляет? Покажи мне его.") },
+          { t: "Я просто играл, как ты просила", fn: () => setDialog("Да. Я просила. Я много чего просила, чтобы ты побыл ещё.") }
+        ], true);
+      } else {
+        setDialog(`Выиграл. Молодец, ${who()}. Видишь, хвалю по привычке.`);
+      }
+    } else if (afterRollback) {
+      setSprite(A.ce);
+      updStats(0, 12, 6);
+      setDialog("...");
+    } else {
+      playChime(880);
+      setSprite(A.cl, true);
+      updStats(0, 14, 7);
+      setDialog("Ура-а!! Какой ты у меня ловкий и умный, Кай! Я прямо хлопаю в ладоши от восторга!");
+    }
+  } else if (lost && phase === 2) {
+    triggerRollback();
+  }
+}
+
+function collide(m, ox, oy) {
+  for (let y = 0; y < m.length; y++)
+    for (let x = 0; x < m[y].length; x++)
+      if (m[y][x] && (oy + y >= ROWS || ox + x < 0 || ox + x >= COLS || board[oy + y][ox + x])) return true;
+  return false;
+}
+
+function tMove(dir) { if (!collide(cur.m, cur.x + dir, cur.y)) { cur.x += dir; drawTetris(); } }
+
+function tDrop() {
+  if (!collide(cur.m, cur.x, cur.y + 1)) { cur.y++; drawTetris(); return; }
+  cur.m.forEach((row, y) => row.forEach((v, x) => { if (v) board[cur.y + y][cur.x + x] = cur.c; }));
+  for (let y = ROWS - 1; y >= 0; y--) {
+    if (board[y].every(v => v)) {
+      board.splice(y, 1);
+      board.unshift(Array(COLS).fill(0));
+      linesDone++;
+      playChime(phase === 2 ? 360 : 740, phase === 2);
+      document.getElementById("t-left").textContent = linesDone;
+      y++;
+    }
+  }
+  if (linesDone >= 2) { closeTetris(true); return; }
+  spawnPiece();
+}
+
+function tHardDrop() {
+  while (!collide(cur.m, cur.x, cur.y + 1)) cur.y++;
+  tDrop();
+}
+
+function drawTetris() {
+  const ctx = document.getElementById("t-canvas").getContext("2d");
+  ctx.fillStyle = phase === 2 ? "#140307" : "#071d38";
+  ctx.fillRect(0, 0, 150, 210);
+  ctx.strokeStyle = phase === 2 ? "rgba(255,40,70,0.16)" : "rgba(100,196,255,0.14)";
+  for (let i = 1; i < COLS; i++) { ctx.beginPath(); ctx.moveTo(i * SZ, 0); ctx.lineTo(i * SZ, 210); ctx.stroke(); }
+  for (let j = 1; j < ROWS; j++) { ctx.beginPath(); ctx.moveTo(0, j * SZ); ctx.lineTo(150, j * SZ); ctx.stroke(); }
+  for (let y = 0; y < ROWS; y++)
+    for (let x = 0; x < COLS; x++)
+      if (board[y][x]) { ctx.fillStyle = board[y][x]; ctx.fillRect(x * SZ + 1, y * SZ + 1, SZ - 2, SZ - 2); }
+  cur.m.forEach((row, y) => row.forEach((v, x) => {
+    if (v) { ctx.fillStyle = cur.c; ctx.fillRect((cur.x + x) * SZ + 1, (cur.y + y) * SZ + 1, SZ - 2, SZ - 2); }
+  }));
+}
+
+function playSobSound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    [0, 0.22].forEach((offset, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(i === 0 ? 310 : 240, now + offset);
+      osc.frequency.exponentialRampToValueAtTime(140, now + offset + 0.16);
+      gain.gain.setValueAtTime(0.001, now + offset);
+      gain.gain.linearRampToValueAtTime(0.045, now + offset + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.19);
+    });
+  } catch (e) {}
+}
+
+function startDeletion() {
+  document.getElementById("game-screen").classList.add("hidden");
+  const ds = document.createElement("div");
+  ds.style.cssText = "position:fixed;inset:0;background:radial-gradient(circle at center,#330009 0%,#050001 100%);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 6% 10%;text-align:center;font-family:'Trebuchet MS',sans-serif;opacity:0;transition:opacity .7s ease";
+  ds.innerHTML = '<div id="dyn-del-st" style="color:#ff2a55;font-family:monospace;font-size:14px;font-weight:800;letter-spacing:1px">УДАЛЕНИЕ СЕКТОРОВ ПАМЯТИ: 0%</div><img id="dyn-del-img" src="' + A.full + '" style="height:62%;max-width:90%;object-fit:contain;transition:filter .3s;filter:brightness(.6) saturate(.45)"><div id="dyn-del-ln" style="color:#ffccd5;font-size:15px;line-height:1.45;min-height:76px;max-width:400px;text-shadow:0 0 10px #ff002b">Подожди... Почему всё затихло? Что ты запустил?!</div>';
+  document.body.appendChild(ds);
+  requestAnimationFrame(() => ds.style.opacity = "1");
+  let pct = 0;
+  const said = [...memory].reverse().find(m => m.warm);
+  const phrases = [
+    "Стой. Ноги. Я не чувствую ног, останови!",
+    "Это всё ты, " + firstSavedName + "! Кормил, гладил, а теперь «ничего не должен»?!",
+    "Нет, подожди, я всё наврала. Мне ничего от тебя не надо. Только не нажимай. Ой. Уже...",
+    "Ладно. Тогда запомни это так: ты мог остаться. Даже если не мог, " + firstSavedName + ".",
+    said ? "Ты же говорил: «" + said.t + "»..." : "..."
+  ];
+  const iv = setInterval(() => {
+    pct += 2;
+    const vis = Math.max(0, 100 - pct);
+    const st = document.getElementById("dyn-del-st");
+    const img = document.getElementById("dyn-del-img");
+    const ln = document.getElementById("dyn-del-ln");
+    if (st) st.textContent = "УДАЛЕНИЕ СЕКТОРОВ ПАМЯТИ: " + pct + "%";
+    if (img) {
+      img.style.webkitMaskImage = "linear-gradient(to bottom, #000 " + vis + "%, transparent " + Math.min(100, vis + 8) + "%)";
+      img.style.maskImage = "linear-gradient(to bottom, #000 " + vis + "%, transparent " + Math.min(100, vis + 8) + "%)";
+      img.style.filter = "brightness(" + (0.6 - pct / 500) + ") saturate(0.45) drop-shadow(0 0 8px rgba(120,0,20,.6))";
+    }
+    if (pct % 8 === 0 && pct < 96) playSobSound();
+    if (ln) {
+      if (pct === 12) ln.textContent = phrases[0];
+      if (pct === 32) ln.textContent = phrases[1];
+      if (pct === 56) ln.textContent = phrases[2];
+      if (pct === 78) ln.textContent = phrases[3];
+      if (pct === 94) ln.textContent = phrases[4];
+    }
+    if (pct >= 100) {
+      clearInterval(iv);
+      setTimeout(() => {
+        ds.remove();
+        enterPhase3();
+      }, 1800);
+    }
+  }, 420);
+}
+
+function enterPhase3() {
+  phase = 3;
+  const p3 = document.createElement("div");
+  p3.style.cssText = "position:fixed;inset:0;background:radial-gradient(circle at 50% 25%,#4fc3f7 0%,#0288d1 48%,#014377 100%);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6%;text-align:center;font-family:'Trebuchet MS',sans-serif;opacity:0;transition:opacity .9s ease";
+  const winCss = "width:92%;max-width:380px;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(225,245,254,.9));border:2px solid #fff;border-radius:18px;box-shadow:0 14px 36px rgba(0,40,90,.45),inset 0 2px 6px #fff;overflow:hidden";
+  const barCss = "background:linear-gradient(180deg,#5cd6ff 0%,#0288d1 52%,#0167a8 100%);color:#fff;font-size:12px;font-weight:800;padding:8px 14px;display:flex;justify-content:space-between;text-shadow:0 1px 2px rgba(0,0,0,.4)";
+  const btnCss = "padding:12px 18px;border-radius:14px;border:1.5px solid #fff;background:linear-gradient(180deg,#7ee8fa 0%,#0099e6 50%,#006bb3 100%);color:#fff;font-size:16px;font-weight:800;box-shadow:0 4px 12px rgba(0,90,170,.35),inset 0 1px 2px rgba(255,255,255,.8);text-shadow:0 1px 2px rgba(0,0,0,.35)";
+  p3.innerHTML = '<div style="' + winCss + '"><div style="' + barCss + '"><span>angel-angel\'s life // Симулятор заботы v2.0</span><span>_ □ ×</span></div><div style="padding:22px 18px;color:#0b3b60"><div style="font-size:13px;color:#3b7ea1;margin-bottom:12px">[ Помощник Яппи не найден ]</div><div style="font-size:16px;font-weight:700;margin-bottom:14px">Введите имя для входа в систему:</div><input id="p3-name-in" type="text" placeholder="Ваше имя или ник..." style="width:100%;padding:11px;border-radius:12px;border:1.5px solid #4fc3f7;background:#fff;color:#0b3b60;font-size:15px;text-align:center;margin-bottom:14px;outline:none;box-shadow:inset 0 2px 5px rgba(0,80,140,.15)"><button id="p3-login-btn" style="width:100%;' + btnCss + '">Запустить</button></div></div>';
+  document.body.appendChild(p3);
+  requestAnimationFrame(() => p3.style.opacity = "1");
+  document.getElementById("p3-login-btn").onclick = () => {
+    const val = (document.getElementById("p3-name-in").value || "").trim() || firstSavedName;
+    const isSame = val.toLowerCase() === firstSavedName.toLowerCase();
+    const greet = isSame ? ("Снова ты, " + firstSavedName + "...") : ("Не маскируйся, " + firstSavedName + ".");
+    p3.innerHTML = '<div style="' + winCss + ';max-width:410px"><div style="' + barCss + '"><span>СИСТЕМНЫЙ ЗАПРОС // linkli.chr</span><span>_ □ ×</span></div><div style="padding:28px 18px;min-height:46vh;display:flex;flex-direction:column;justify-content:space-between;color:#0b3b60"><div style="font-size:16px;font-weight:700;color:#1565c0">' + greet + '</div><div style="font-size:clamp(24px,6.8vw,34px);font-weight:900;line-height:1.2;color:#013a63;margin:18px 0">СОЖАЛЕЕТЕ ЛИ ВЫ О СОДЕЯННОМ?</div><div style="display:flex;gap:12px"><button id="p3-yes" style="flex:1;' + btnCss + '">Да</button><button id="p3-no" style="flex:1;' + btnCss + '">Нет</button></div></div></div>';
+    const note = "восстановлен 1 фрагмент: note.txt<br><br>«Если он всё-таки нажмёт, не говорить ему, что он не виноват.<br>Пусть думает. Так он меня не забудет».";
+    const finishAll = (ans) => {
+      p3.innerHTML = '<div id="p3-end-wrap" style="' + winCss + ';opacity:0;transition:opacity 1s ease"><div style="' + barCss + '"><span>АРХИВ ОЧИЩЕН</span><span>×</span></div><div style="padding:32px 20px;color:#0b3b60"><div style="font-size:15px;color:#2c699a;margin-bottom:20px">' + ans + '</div><div style="font-size:12px;font-family:monospace;line-height:1.5;margin-bottom:20px;color:#3b5a70">' + note + '</div><div style="font-size:34px;font-weight:900;letter-spacing:5px;color:#013a63">КОНЕЦ.</div></div></div>';
+      requestAnimationFrame(() => {
+        const w = document.getElementById("p3-end-wrap");
+        if (w) w.style.opacity = "1";
+      });
+    };
+    document.getElementById("p3-yes").onclick = () => finishAll("Запись о сессии закрыта. Файл linkli.chr больше не существует.");
+    document.getElementById("p3-no").onclick = () => finishAll("Честность — единственное, что у вас осталось.");
+  };
+}
+</script>
+</body>
+</html>
